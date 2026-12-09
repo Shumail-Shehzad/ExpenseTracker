@@ -110,3 +110,20 @@ Aspiring iOS Developer
 
 - GitHub: https://github.com/Shumail-Shehzad
 - LinkedIn: https://www.linkedin.com/in/shumail-shehzad-154942417/
+
+## App Screenshots
+
+### Dashboard and Expense Management
+
+<p align="center">
+  <img src="Screenshots/01-Dashboard.png" width="250" alt="Dashboard">
+  <img src="Screenshots/02-AddExpense.png" width="250" alt="Add Expense">
+  <img src="Screenshots/03-EditExpense.png" width="250" alt="Edit Expense">
+</p>
+
+### Monthly Summary and Dark Mode
+
+<p align="center">
+  <img src="Screenshots/04-MonthlySummary.png" width="250" alt="Monthly Summary">
+  <img src="Screenshots/05-DarkMode.png" width="250" alt="Dark Mode">
+</p>
