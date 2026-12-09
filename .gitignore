@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Xcode user-specific files
+xcuserdata/
+*.xcuserstate
+
+# Build files
+build/
+DerivedData/
+.build/
+
+# Xcode archives
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Swift Package Manager
+.swiftpm/
+
+# Environment files
+.env
+.env.local
