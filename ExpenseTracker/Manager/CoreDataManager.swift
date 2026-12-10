@@ -1,4 +1,3 @@
-
 import UIKit
 import CoreData
 
@@ -9,11 +8,25 @@ final class CoreDataManager {
 
     static let shared = CoreDataManager()
 
-    private init() {}
+    // MARK: - Testing Context
+
+    private let injectedContext: NSManagedObjectContext?
+
+    private init() {
+        self.injectedContext = nil
+    }
+
+    init(context: NSManagedObjectContext) {
+        self.injectedContext = context
+    }
 
     // MARK: - Managed Object Context
 
     private var context: NSManagedObjectContext {
+
+        if let injectedContext = injectedContext {
+            return injectedContext
+        }
 
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
 
