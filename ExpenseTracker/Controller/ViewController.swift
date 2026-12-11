@@ -1,4 +1,3 @@
-
 import UIKit
 import CoreData
 
@@ -16,32 +15,57 @@ class ViewController: UIViewController {
     private var expenses: [Expense] = []
 
     private let amountFormatter: NumberFormatter = {
+
         let formatter = NumberFormatter()
+
         formatter.numberStyle = .decimal
         formatter.minimumFractionDigits = 2
         formatter.maximumFractionDigits = 2
+
         return formatter
+
     }()
 
     private let dateFormatter: DateFormatter = {
+
         let formatter = DateFormatter()
+
         formatter.dateFormat = "dd MMM yyyy"
+
         return formatter
+
     }()
 
     // MARK: - View Lifecycle
 
     override func viewDidLoad() {
+
         super.viewDidLoad()
 
         setupUI()
         setupTableView()
+        setupAccessibilityIdentifiers()
     }
 
     override func viewWillAppear(_ animated: Bool) {
+
         super.viewWillAppear(animated)
 
         loadExpenses()
+    }
+
+    // MARK: - Accessibility Identifiers
+
+    private func setupAccessibilityIdentifiers() {
+
+        totalAmountLabel.accessibilityIdentifier =
+            "totalAmountLabel"
+
+        tableView.accessibilityIdentifier =
+            "expensesTableView"
+
+        monthlySummaryButton.accessibilityIdentifier =
+            "monthlySummaryButton"
     }
 
     // MARK: - UI Setup
@@ -105,7 +129,6 @@ class ViewController: UIViewController {
         tableView.dataSource = self
 
         tableView.rowHeight = UITableView.automaticDimension
-
         tableView.estimatedRowHeight = 80
 
         tableView.separatorInset = UIEdgeInsets(
@@ -182,6 +205,11 @@ class ViewController: UIViewController {
 
             Tap + to add your first expense.
             """
+
+            emptyLabel.accessibilityIdentifier =
+                "emptyExpensesLabel"
+
+            emptyLabel.isAccessibilityElement = true
 
             emptyLabel.textAlignment = .center
             emptyLabel.textColor = .secondaryLabel
